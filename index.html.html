@@ -1,0 +1,650 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Social psychology flashcards</title>
+<meta name="claude:search" content="Interactive flashcard set of social psychology and research methods terms. Flip each card to see a definition, an example and related studies. Search, filter by category, shuffle, and mark cards known or still learning. Also called a study deck or quiz cards.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0f0e0c;
+    --surface: #1a1916;
+    --card-front: #1e1d1a;
+    --card-back: #16201a;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --accent: #c8a96e;
+    --accent-dim: rgba(200,169,110,0.15);
+    --accent-green: #7ab893;
+    --accent-red: #c97a7a;
+    --text-primary: #f0ede6;
+    --text-secondary: #8c8880;
+    --text-tertiary: #4a4844;
+    --tag-bg: rgba(200,169,110,0.1);
+    --tag-border: rgba(200,169,110,0.25);
+    --known-color: #7ab893;
+    --unknown-color: #c97a7a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: 2rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  header {
+    width: 100%;
+    max-width: 720px;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  header p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 300;
+  }
+
+  .controls {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .controls input,
+  .controls select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .controls input { flex: 1; min-width: 180px; }
+  .controls input::placeholder { color: var(--text-tertiary); }
+  .controls input:focus,
+  .controls select:focus { border-color: var(--accent); }
+
+  .btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn:hover { border-color: var(--border-hover); color: var(--text-primary); }
+
+  .btn-accent {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0f0e0c;
+    font-weight: 500;
+  }
+
+  .btn-accent:hover { opacity: 0.85; color: #0f0e0c; }
+
+  .stats-row {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+
+  .progress-bar {
+    width: 100%;
+    max-width: 720px;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--known-color);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* Card */
+  .card-area {
+    width: 100%;
+    max-width: 720px;
+    perspective: 1200px;
+    cursor: pointer;
+    margin-bottom: 1rem;
+  }
+
+  .card-inner {
+    width: 100%;
+    min-height: 300px;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  .card-inner.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    min-height: 300px;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-front {
+    background: var(--card-front);
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .card-back {
+    background: var(--card-back);
+    transform: rotateY(180deg);
+    justify-content: flex-start;
+    border-color: rgba(122,184,147,0.1);
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid var(--tag-border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-term {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-hint {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  .known-badge {
+    display: inline-block;
+    font-size: 10px;
+    color: var(--known-color);
+    background: rgba(122,184,147,0.1);
+    border: 1px solid rgba(122,184,147,0.25);
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .back-section {
+    margin-bottom: 1.25rem;
+  }
+
+  .back-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 0.4rem;
+  }
+
+  .back-def {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-primary);
+    font-weight: 300;
+  }
+
+  .back-example {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  .back-study {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    border-left: 2px solid var(--accent);
+    padding-left: 0.75rem;
+    font-weight: 300;
+  }
+
+  .card-actions {
+    width: 100%;
+    max-width: 720px;
+    display: none;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .mark-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid;
+    transition: all 0.2s;
+  }
+
+  .mark-known {
+    background: rgba(122,184,147,0.1);
+    color: var(--known-color);
+    border-color: rgba(122,184,147,0.3);
+  }
+
+  .mark-known:hover { background: rgba(122,184,147,0.2); }
+
+  .mark-unknown {
+    background: rgba(201,122,122,0.1);
+    color: var(--unknown-color);
+    border-color: rgba(201,122,122,0.3);
+  }
+
+  .mark-unknown:hover { background: rgba(201,122,122,0.2); }
+
+  .nav {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btns { display: flex; gap: 8px; }
+
+  .nav-counter {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-cards {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    font-size: 15px;
+    color: var(--text-tertiary);
+  }
+
+  .keyboard-hint {
+    width: 100%;
+    max-width: 720px;
+    margin-top: 2rem;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-align: center;
+  }
+
+  .keyboard-hint kbd {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: monospace;
+    font-size: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .card-term { font-size: 1.6rem; }
+    .card-face { padding: 1.5rem; }
+    header h1 { font-size: 1.5rem; }
+  }
+</style>
+
+
+<header>
+  <h1>Social Psychology Flashcards</h1>
+  <p id="totalCount"></p>
+</header>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search terms or definitions…" oninput="filterCards()">
+  <select id="catFilter" onchange="filterCards()">
+    <option value="">All categories</option>
+    <option value="Social Influence">Social Influence</option>
+    <option value="Attitudes & Persuasion">Attitudes & Persuasion</option>
+    <option value="Aggression">Aggression</option>
+    <option value="Bias & Stereotypes">Bias & Stereotypes</option>
+    <option value="Groups & Identity">Groups & Identity</option>
+    <option value="Cognition & Emotion">Cognition & Emotion</option>
+    <option value="Research Methods">Research Methods</option>
+    <option value="Self & Motivation">Self & Motivation</option>
+    <option value="Social Comparison">Social Comparison</option>
+  </select>
+  <button class="btn" onclick="shuffle()">Shuffle</button>
+  <button class="btn" onclick="studyUnknown()">Study unknowns</button>
+  <button class="btn" onclick="resetKnown()">Reset</button>
+</div>
+
+<div class="stats-row">
+  <span id="statsLine"></span>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill" style="width:0%"></div>
+</div>
+
+<div class="card-area" onclick="flipCard()" id="cardArea">
+  <div class="card-inner" id="cardInner">
+    <div class="card-face card-front" id="cardFront"></div>
+    <div class="card-face card-back" id="cardBack"></div>
+  </div>
+</div>
+
+<div class="card-actions" id="cardActions">
+  <button class="mark-btn mark-known" onclick="markKnown(true)">✓ Got it</button>
+  <button class="mark-btn mark-unknown" onclick="markKnown(false)">✗ Still learning</button>
+</div>
+
+<div class="nav">
+  <div class="nav-btns">
+    <button class="btn" onclick="prev()">← Prev</button>
+    <button class="btn" onclick="next()">Next →</button>
+  </div>
+  <span class="nav-counter" id="navCounter"></span>
+  <button class="btn btn-accent" onclick="flipCard()">Flip card</button>
+</div>
+
+<div class="keyboard-hint">
+  <kbd>Space</kbd> flip &nbsp;·&nbsp; <kbd>←</kbd><kbd>→</kbd> navigate
+</div>
+
+<script>
+const ALL_CARDS = [
+  {term:"ABCs of attitudes",cat:"Attitudes & Persuasion",def:"The three components of an attitude: Affect (emotional feelings), Behavior (actions or intentions), and Cognition (beliefs or thoughts).",example:"You might feel disgust (A) toward fast food, intend to avoid it (B), and believe it causes disease (C).",study:"Rosenberg & Hovland (1960) formalized this tripartite model; later research showed the components often align but can conflict."},
+  {term:"Aggression",cat:"Aggression",def:"Any behavior intended to harm another person who does not wish to be harmed.",example:"Punching someone during an argument, or spreading rumors to damage a rival's reputation.",study:"Anderson & Bushman's (2002) General Aggression Model integrates biological, learning, and situational factors."},
+  {term:"Attitude",cat:"Attitudes & Persuasion",def:"A positive, negative, or neutral evaluation of a person, object, or concept that influences behavior.",example:"Feeling strongly pro-environment leads you to recycle and vote for green policies.",study:"LaPiere (1934) famously showed attitude–behavior inconsistency; later meta-analyses show attitudes predict behavior under the right conditions."},
+  {term:"Aversive racism",cat:"Bias & Stereotypes",def:"A subtle form of prejudice in which people consciously endorse egalitarian values but unconsciously harbor negative feelings toward minority groups.",example:"A hiring manager claims to be unbiased but consistently finds minor flaws in equally qualified minority candidates.",study:"Gaertner & Dovidio (1986) coined the term and demonstrated it in hiring and helping studies."},
+  {term:"Blatant biases",cat:"Bias & Stereotypes",def:"Conscious, openly expressed prejudiced attitudes and discriminatory behavior toward outgroups.",example:"Posting explicitly racist content online or refusing service based on race.",study:"Swim et al. (1995) developed the Modern Sexism Scale to distinguish subtle from blatant bias."},
+  {term:"Catharsis theory",cat:"Aggression",def:"The now-debunked idea that expressing or witnessing aggression relieves aggressive urges, reducing future violence.",example:"Playing violent video games was thought to 'drain' aggression—research does not support this.",study:"Bushman (2002) found that venting anger actually increases aggression rather than reduces it."},
+  {term:"Classical conditioning",cat:"Attitudes & Persuasion",def:"Learning by association: a neutral stimulus repeatedly paired with a stimulus that elicits a response eventually elicits that response on its own.",example:"Ads pair a product with attractive people so the product itself becomes liked.",study:"Staats & Staats (1957) conditioned attitudes toward national names; Stuart et al. (1987) applied it to brand attitudes."},
+  {term:"Conformity",cat:"Social Influence",def:"Changing one's behavior or beliefs to match those of a group, often due to real or imagined group pressure.",example:"Laughing at a joke you don't find funny because everyone else is laughing.",study:"Asch (1951) line-judgment studies: 75% of participants conformed at least once to an obviously wrong majority."},
+  {term:"Descriptive norms",cat:"Social Influence",def:"Perceptions of what most people actually do in a given situation.",example:"Seeing most hotel guests reuse their towels makes you more likely to do so.",study:"Cialdini et al. (2006) showed descriptive norms outperform injunctive norms in promoting towel reuse."},
+  {term:"Discrimination",cat:"Bias & Stereotypes",def:"Unjust or prejudicial treatment of individuals based on their membership in a social group.",example:"Denying someone a job because of their ethnicity despite equal qualifications.",study:"Bertrand & Mullainathan (2004) found White-sounding names got 50% more callbacks than Black-sounding names on identical résumés."},
+  {term:"Frustration-aggression theory",cat:"Aggression",def:"The hypothesis that frustration (blocking a goal) always leads to some form of aggression, and aggression is always caused by frustration.",example:"A driver cut off in traffic honks and shouts, displacing frustration onto others.",study:"Dollard et al. (1939) proposed the original theory; Berkowitz (1989) revised it to include cognitive factors and cues."},
+  {term:"Hostile aggression",cat:"Aggression",def:"Aggression driven primarily by anger with the goal of harming someone, rather than achieving another objective.",example:"Punching a stranger who accidentally bumped into you out of pure anger.",study:"Contrasted with instrumental aggression by Feshbach (1964); hot anger is a key mediator in Berkowitz's neo-associationistic model."},
+  {term:"Hostile attribution bias",cat:"Bias & Stereotypes",def:"The tendency to interpret ambiguous actions by others as having hostile intent.",example:"Assuming a peer who didn't wave at you is being rude, rather than that they simply didn't see you.",study:"Dodge & Coie (1987) found this bias predicts reactive aggression in children; replicated across cultures."},
+  {term:"Hostile expectation bias",cat:"Aggression",def:"The tendency to expect that others will react to situations with hostility even before an interaction begins.",example:"Anticipating that asking a stranger for directions will result in a rude response.",study:"Dill et al. (1997) extended Dodge's model to show expectations guide interpretation before an action even occurs."},
+  {term:"Hostile perception bias",cat:"Aggression",def:"The tendency to perceive ongoing social situations as hostile even in ambiguous circumstances.",example:"Seeing a group of people laughing near you and assuming they are laughing at you.",study:"Closely linked to Dodge & Coie (1987); also examined in violent video game exposure research (Bushman & Anderson, 2002)."},
+  {term:"Illusory correlation",cat:"Bias & Stereotypes",def:"Perceiving a relationship between two variables when no such relationship exists, often applied to minority groups.",example:"Believing crime rates are high in a minority neighborhood based on a few salient news stories.",study:"Hamilton & Gifford (1976) showed people over-associate rare groups with rare (negative) behaviors in a classic lab demonstration."},
+  {term:"Informational social influence",cat:"Social Influence",def:"Conforming because you believe others possess accurate knowledge about an ambiguous situation.",example:"Following the crowd exiting a building when you hear an alarm because you assume they know something.",study:"Sherif (1936) autokinetic effect: participants converged on group norms for an ambiguous moving light."},
+  {term:"In-group bias",cat:"Groups & Identity",def:"The tendency to favor members of one's own group over members of other groups in evaluations and resource allocation.",example:"Rating a teammate's essay more highly than an equally good essay from a rival school.",study:"Tajfel et al. (1971) minimal group paradigm: even arbitrary group assignment led to in-group favoritism."},
+  {term:"Injunctive norms",cat:"Social Influence",def:"Perceptions of what most people approve or disapprove of in a given context.",example:"Knowing that littering is socially disapproved makes you less likely to litter, even alone.",study:"Cialdini et al. (1990) separated descriptive and injunctive norms in litter-removal studies in a public park."},
+  {term:"Instrumental aggression",cat:"Aggression",def:"Aggression used as a means to achieve a goal other than harming the target, often premeditated and calculated.",example:"A criminal using violence during a robbery to secure money, not out of anger toward the victim.",study:"Feshbach (1964) distinguished this from hostile aggression; often associated with low empathy and high SDO."},
+  {term:"Mere exposure effect",cat:"Attitudes & Persuasion",def:"The phenomenon whereby simply being exposed to something repeatedly tends to increase liking for it.",example:"Hearing a song multiple times on the radio leads you to like it more than an unfamiliar song.",study:"Zajonc (1968) demonstrated this across Chinese characters, words, and faces; works without conscious recognition."},
+  {term:"Microaggression",cat:"Bias & Stereotypes",def:"Brief, everyday exchanges that send denigrating messages to members of marginalized groups, often unintentionally.",example:"Asking an Asian-American colleague 'Where are you really from?'",study:"Sue et al. (2007) catalogued categories and themes of microaggressions experienced by people of color in the US."},
+  {term:"Misattribution of arousal",cat:"Cognition & Emotion",def:"Incorrectly attributing physiological arousal from one source to a different, more salient stimulus.",example:"Feeling scared on a roller coaster and interpreting the arousal as attraction to a fellow rider.",study:"Dutton & Aron (1974) suspension bridge study: men on a high bridge were more likely to call an interviewer than men on a low bridge."},
+  {term:"Normative social influence",cat:"Social Influence",def:"Conforming to group norms to gain acceptance or avoid social rejection, even when you privately disagree.",example:"Applauding a mediocre performance at a concert because everyone else is standing and clapping.",study:"Deutsch & Gerard (1955) separated normative and informational influence in Asch-style tasks with private vs. public responses."},
+  {term:"Obedience",cat:"Social Influence",def:"Compliance with direct orders from a perceived authority figure.",example:"Administering a dangerous electric shock to a stranger because a researcher in a lab coat orders you to.",study:"Milgram (1963): 65% of participants delivered what they believed were lethal shocks under authority pressure."},
+  {term:"Operant conditioning",cat:"Attitudes & Persuasion",def:"Learning through consequences: behaviors followed by rewards increase in frequency; those followed by punishments decrease.",example:"Children praised for sharing become more likely to share in the future.",study:"Skinner's foundational work; Insko (1965) showed verbal reinforcement shaped stated opinions."},
+  {term:"Out-group homogeneity",cat:"Groups & Identity",def:"The perception that members of the out-group are more similar to each other than members of one's own in-group.",example:"'All politicians are the same' — while seeing rich variation among members of your own party.",study:"Park & Rothbart (1982) documented that people perceive more within-group variability for in-groups than out-groups."},
+  {term:"Peripheral route of persuasion",cat:"Attitudes & Persuasion",def:"Attitude change through superficial cues (source attractiveness, number of arguments) rather than careful evaluation of message content.",example:"Buying a celebrity-endorsed product without evaluating whether it's actually better.",study:"Petty & Cacioppo (1986) ELM: low motivation or ability leads to peripheral processing; changes tend to be temporary."},
+  {term:"Central route of persuasion",cat:"Attitudes & Persuasion",def:"Attitude change through careful, thoughtful evaluation of the actual arguments and evidence in a message.",example:"Researching a car's safety ratings, fuel economy, and reliability before buying.",study:"Petty & Cacioppo (1986) ELM: high motivation and ability lead to central processing; changes are durable and resist counter-persuasion."},
+  {term:"Persuasion",cat:"Attitudes & Persuasion",def:"The process of changing attitudes or behaviors through communication and argument.",example:"An anti-smoking ad using statistics and emotional testimonials to reduce smoking intentions.",study:"Yale Communication and Attitude Change Program (Hovland et al., 1953) identified source, message, and audience factors."},
+  {term:"Priming",cat:"Cognition & Emotion",def:"Exposing someone to one stimulus influences their response to a subsequent related stimulus, often below awareness.",example:"Reading words related to old age makes people walk more slowly down a hallway.",study:"Bargh, Chen & Burrows (1996) primed the elderly stereotype and observed slower walking; Dijksterhuis & van Knippenberg extended to intelligence priming."},
+  {term:"Private acceptance",cat:"Social Influence",def:"Genuinely internalizing a group's beliefs or behaviors because you believe they are correct.",example:"After discussing climate science with experts, you come to truly believe human activity causes warming.",study:"Contrasted with public compliance by Kelman (1958) in his three-process model: compliance, identification, internalization."},
+  {term:"Public compliance",cat:"Social Influence",def:"Outwardly conforming to group pressure while privately maintaining a different belief.",example:"Saying you enjoy a party while privately finding it boring to avoid social awkwardness.",study:"Asch (1951) documented that many of his conforming participants were engaging in public compliance, not private acceptance."},
+  {term:"Reactance theory",cat:"Attitudes & Persuasion",def:"When people perceive their freedom as threatened, they are motivated to reassert that freedom, often by doing or wanting the forbidden thing more.",example:"A teenager told not to date someone becomes more romantically interested in that person.",study:"Brehm (1966) coined the term; Worchel & Brehm (1970) demonstrated it with censored messages increasing message desirability."},
+  {term:"Realistic conflict theory",cat:"Groups & Identity",def:"Intergroup hostility arises from actual competition over scarce resources (jobs, territory, status).",example:"Conflict between two towns competing for the same factory location.",study:"Sherif's Robbers Cave experiment (1954): boys developed hostility when competing for prizes, reduced through cooperative superordinate goals."},
+  {term:"Relational aggression",cat:"Aggression",def:"Harming others through damage to their social relationships or social standing rather than through physical means.",example:"Spreading rumors, excluding someone from a social group, or giving someone the silent treatment.",study:"Crick & Grotpeter (1995) showed girls engage more in relational aggression than boys; associated with peer rejection."},
+  {term:"Self-perception theory",cat:"Attitudes & Persuasion",def:"When internal cues are weak, people infer their own attitudes by observing their own behavior, as an outsider would.",example:"'I've been volunteering every Saturday — I must really care about this cause.'",study:"Bem (1967) proposed it as an alternative to cognitive dissonance; foot-in-the-door effects are explained by self-perception."},
+  {term:"Social dominance orientation (SDO)",cat:"Groups & Identity",def:"An individual's preference for hierarchy among social groups and the dominance of 'superior' groups over 'inferior' groups.",example:"A person high in SDO may believe certain ethnic or gender groups are naturally better suited to leadership.",study:"Pratto et al. (1994) developed the SDO scale; SDO predicts support for discriminatory policies and prejudice across groups."},
+  {term:"Social identity theory",cat:"Groups & Identity",def:"Our sense of self is partly derived from our group memberships, and we maintain positive identity by favorably comparing our in-group to out-groups.",example:"Feeling pride as part of a winning sports team, even as a spectator.",study:"Tajfel & Turner (1979) minimal group paradigm; explains in-group bias, intergroup discrimination, and social categorization."},
+  {term:"Social norms",cat:"Social Influence",def:"Unwritten rules and expectations about appropriate behavior within a social group or situation.",example:"Lowering your voice in a library, or giving your seat to an elderly person on public transit.",study:"Cialdini et al. (1990) and extensive norms research distinguish descriptive from injunctive norms in behavior change."},
+  {term:"Social-cognitive learning theory",cat:"Social Influence",def:"People learn behaviors, attitudes, and emotional reactions through observation of others (models), without direct reinforcement.",example:"A child learns to handle conflicts aggressively after watching a parent do the same.",study:"Bandura, Ross & Ross (1961) Bobo doll studies: children who observed an adult attacking the doll replicated the behavior."},
+  {term:"Stereotype content model",cat:"Bias & Stereotypes",def:"Stereotypes of social groups vary along two dimensions — warmth and competence — producing distinct emotional prejudices: envy, pity, admiration, or contempt.",example:"Elderly people are often stereotyped as warm but incompetent (pity); rich professionals as competent but cold (envy).",study:"Fiske et al. (2002) developed and validated the SCM across cultures, linking each quadrant to distinct emotions and behaviors."},
+  {term:"Stereotype threat",cat:"Bias & Stereotypes",def:"Anxiety about confirming a negative stereotype about one's group that can impair performance.",example:"A woman taking a math test after being reminded that 'women do worse at math' scores lower than when the stereotype is not mentioned.",study:"Steele & Aronson (1995) showed Black students scored lower on a verbal test when it was described as measuring intelligence; widely replicated."},
+  {term:"Stereotypes",cat:"Bias & Stereotypes",def:"Cognitive generalizations about the attributes of members of a social group, which may or may not reflect reality.",example:"Assuming all engineers are socially awkward, or that all nurses are women.",study:"Lippmann (1922) introduced the concept; social cognition research (Hamilton & Gifford, 1976) explains their formation and persistence."},
+  {term:"The 'weapons effect'",cat:"Aggression",def:"The mere presence of a weapon increases aggressive thoughts and behavior, even in people who are not angered.",example:"Participants in a lab gave more electric shocks to others when a gun was visible on the desk.",study:"Berkowitz & LePage (1967) original demonstration; Benjamin et al. (2018) meta-analysis confirms a reliable effect."},
+  {term:"The elaboration likelihood model",cat:"Attitudes & Persuasion",def:"A dual-process model of persuasion distinguishing the central route (high elaboration, thoughtful) from the peripheral route (low elaboration, heuristic).",example:"A voter who carefully reads policy papers uses the central route; one swayed by a catchy slogan uses the peripheral route.",study:"Petty & Cacioppo (1986); one of the most cited models in social psychology."},
+  {term:"The self-fulfilling prophecy",cat:"Cognition & Emotion",def:"A belief or expectation that influences one's own or others' behavior in a way that causes the belief to come true.",example:"A teacher who expects a student to struggle gives them less support, causing the student to actually fall behind.",study:"Rosenthal & Jacobson (1968) 'Pygmalion in the Classroom': students expected to bloom showed greater IQ gains."},
+  {term:"Complex experimental designs",cat:"Research Methods",def:"Research designs using multiple independent variables (factorial designs) or within-subjects factors to examine interactions.",example:"A 2×2 design testing both gender and message type to see if the effect of message type differs by gender.",study:"Standard methodology; interaction effects in factorial designs often reveal when and for whom an effect occurs (Abelson, 1995)."},
+  {term:"Hypothesis",cat:"Research Methods",def:"A testable prediction about the relationship between two or more variables, derived from theory or observation.",example:"'People primed with elderly stereotypes will walk more slowly than those primed with neutral words.'",study:"Popper (1959) argued falsifiability is the key criterion; Meehl (1990) critiqued how vague hypotheses allow too many outcomes to count as support."},
+  {term:"Affect valuation theory",cat:"Cognition & Emotion",def:"Distinguishes between ideal affect (the emotions people want to feel) and actual affect (the emotions they actually experience); ideal affect is shaped by culture.",example:"East Asian cultures tend to value calm positive states (contentment); Western cultures often value high-arousal positive states (excitement).",study:"Tsai (2007) developed AVT; Tsai et al. (2006) linked ideal affect to cultural products like storybooks and political smiles."},
+  {term:"Affective forecasting",cat:"Cognition & Emotion",def:"Predicting one's future emotional reactions to events, which is often systematically inaccurate.",example:"Believing a job loss will devastate you forever, when in fact you adapt within months.",study:"Wilson & Gilbert (2003) reviewed extensive evidence of forecasting errors, including the impact bias and failure to account for the psychological immune system."},
+  {term:"Archival research",cat:"Research Methods",def:"A research method analyzing existing records, documents, or data sets collected for other purposes.",example:"Analyzing historical murder rates to test whether economic inequality predicts violence.",study:"Simonton (1990) used archival methods to study eminence and creativity; Daly & Wilson (1988) used homicide records to test evolutionary predictions."},
+  {term:"Availability heuristic",cat:"Cognition & Emotion",def:"Estimating the likelihood of an event based on how easily examples come to mind.",example:"Overestimating the prevalence of plane crashes after seeing news coverage of one.",study:"Tversky & Kahneman (1973); Schwarz et al. (1991) showed ease of retrieval, not number of examples, drives availability judgments."},
+  {term:"Basking in reflected glory",cat:"Self & Motivation",def:"Associating yourself with successful others to enhance your own social image, without personal contribution to the success.",example:"Wearing your college's jersey and saying 'we won' after a team victory.",study:"Cialdini et al. (1976): students more likely to wear school insignia and use 'we' after a football win than after a loss."},
+  {term:"Chameleon effect",cat:"Social Influence",def:"The unconscious tendency to mimic the postures, mannerisms, and facial expressions of interaction partners.",example:"Crossing your legs when the person you're talking to crosses theirs, without realizing it.",study:"Chartrand & Bargh (1999): participants mimicked confederate foot-shaking and face-touching; mimicry increased liking and rapport."},
+  {term:"Collective self-esteem",cat:"Self & Motivation",def:"The evaluative component of social identity — how positively one feels about the groups one belongs to.",example:"Feeling proud of your national, ethnic, or professional identity.",study:"Luhtanen & Crocker (1992) developed the Collective Self-Esteem Scale; high CSE buffers individual self-esteem threats."},
+  {term:"Common knowledge effect",cat:"Groups & Identity",def:"Groups spend disproportionate time discussing information shared by all members rather than unique information held by only one member.",example:"A hiring committee repeatedly revisits well-known candidate flaws but never surfaces a key qualification known only to one member.",study:"Stasser & Titus (1985) hidden profile paradigm: groups systematically failed to discover the best candidate when key info was unshared."},
+  {term:"Confederate",cat:"Research Methods",def:"An accomplice of the experimenter who poses as a genuine participant in a study.",example:"The person in Milgram's study who 'received' shocks was actually a confederate acting out pain.",study:"Used in Asch (1951), Milgram (1963), Darley & Latané (1968), and many other classic social psychology experiments."},
+  {term:"Confound",cat:"Research Methods",def:"An extraneous variable that varies systematically with the independent variable, threatening causal conclusions.",example:"In a study of music on productivity, if the music group also drinks more coffee, caffeine is a confound.",study:"Cook & Campbell (1979) provided the foundational treatment of threats to internal validity, including confounds."},
+  {term:"Controlled thinking",cat:"Cognition & Emotion",def:"Deliberate, conscious, effortful mental processing, as opposed to automatic thinking.",example:"Carefully evaluating arguments in a debate rather than going with your gut reaction.",study:"Epstein's (1990) dual-process theory; Kahneman (2011) labeled these System 1 (automatic) and System 2 (controlled)."},
+  {term:"Correlation",cat:"Research Methods",def:"A statistical relationship between two variables; does not imply causation.",example:"Ice cream sales and drowning rates are both higher in summer — correlated but not causally related.",study:"Pearson (1895) developed the correlation coefficient; understanding its limits is fundamental to research literacy (Meehl, 1990)."},
+  {term:"Counterfactual thinking",cat:"Cognition & Emotion",def:"Mentally simulating alternatives to past events ('what if' or 'if only' thoughts).",example:"'If only I had left 10 minutes earlier, I wouldn't have been in that accident.'",study:"Kahneman & Tversky (1982); Medvec, Madey & Gilovich (1995) showed Olympic bronze medalists are happier than silver medalists due to counterfactual direction."},
+  {term:"Cover story",cat:"Research Methods",def:"A false explanation given to participants about the study's true purpose, used to prevent demand characteristics from confounding results.",example:"Telling participants they are in a 'study on memory' when you are actually studying obedience.",study:"Standard practice in deception research; ethical review now requires full debriefing afterward."},
+  {term:"Decisional stress",cat:"Cognition & Emotion",def:"Anxiety and discomfort experienced when facing a difficult decision with significant trade-offs.",example:"Feeling overwhelmed and anxious when choosing between two similarly appealing job offers.",study:"Luce (1998) showed that when choices involve losses, people use non-compensatory strategies to avoid trade-off conflict."},
+  {term:"Demand characteristics",cat:"Research Methods",def:"Cues in an experiment that signal to participants what the researcher expects, potentially altering their behavior.",example:"Participants in a study on aggression may act more aggressively because they assume that's what's expected.",study:"Orne (1962) coined the term; highlighted as a key threat to internal validity in social psychological experiments."},
+  {term:"Dependent variable",cat:"Research Methods",def:"The outcome variable that is measured to assess the effect of the independent variable.",example:"In a study on sleep and memory, the number of words correctly recalled is the dependent variable.",study:"Fundamental to experimental design; operationalization quality affects construct validity (Cronbach & Meehl, 1955)."},
+  {term:"Directional goals",cat:"Cognition & Emotion",def:"Motivational influences that guide people to reach conclusions they are predisposed to favor (motivated reasoning).",example:"Evaluating evidence about a political candidate more favorably because you want them to win.",study:"Kunda (1990) distinguished directional goals from accuracy goals; showed people construct justifications for desired conclusions."},
+  {term:"Display rules",cat:"Cognition & Emotion",def:"Culturally specific norms about which emotions are appropriate to express in which situations.",example:"In many East Asian cultures, openly expressing anger at a superior violates display rules.",study:"Ekman & Friesen (1969); Matsumoto (1990) documented cross-cultural differences in display rules."},
+  {term:"Downward comparison",cat:"Social Comparison",def:"Comparing yourself to others who are worse off on a relevant dimension, usually to feel better about yourself.",example:"Feeling better about your own health challenges after visiting a hospital and seeing more serious cases.",study:"Wills (1981) proposed downward comparison as a self-enhancement strategy; Taylor & Lobel (1989) studied it in cancer patients."},
+  {term:"Dunning-Kruger effect",cat:"Cognition & Emotion",def:"The tendency for people with limited knowledge or skill in a domain to overestimate their competence, while experts tend to underestimate theirs.",example:"A novice driver who believes they are already skilled, while an expert is acutely aware of edge cases they might miss.",study:"Kruger & Dunning (1999) demonstrated across humor, logic, and grammar tasks; methodologically debated (Gignac & Zajenkowski, 2020)."},
+  {term:"Durability bias",cat:"Cognition & Emotion",def:"The tendency to overestimate how long an emotional reaction to an event will last.",example:"Believing a romantic breakup will make you miserable for years, when in practice recovery occurs within months.",study:"Wilson et al. (2000); component of the broader impact bias described by Wilson & Gilbert (2003)."},
+  {term:"Emotion vs. mood",cat:"Cognition & Emotion",def:"Emotions are short-lived, intense, object-directed states; moods are diffuse, longer-lasting background states without a clear cause.",example:"Anger at a specific driver (emotion) vs. feeling generally irritable all day (mood).",study:"Frijda (1986) and Ekman (1992) formalized the distinction; moods bias memory retrieval (Bower, 1981)."},
+  {term:"Experimental method",cat:"Research Methods",def:"A research design in which the researcher manipulates one or more independent variables and randomly assigns participants to conditions to establish causality.",example:"Randomly assigning students to watch violent vs. neutral videos, then measuring aggressive thoughts.",study:"Random assignment distinguishes experiments from quasi-experiments; Fisher (1935) laid the statistical groundwork."},
+  {term:"Explicit vs. implicit attitudes",cat:"Attitudes & Persuasion",def:"Explicit attitudes are consciously held and self-reported; implicit attitudes operate outside awareness and are measured indirectly (e.g., IAT).",example:"Someone may explicitly endorse racial equality but show implicit preferences on the IAT.",study:"Greenwald & Banaji (1995) introduced implicit cognition; Nosek et al. (2007) found weak explicit–implicit correlations on socially sensitive topics."},
+  {term:"External validity",cat:"Research Methods",def:"The degree to which findings generalize beyond the specific sample, setting, and operationalizations of a study.",example:"A lab study of aggression in college students may not generalize to real-world violence in diverse populations.",study:"Campbell & Stanley (1966) formalized threats to external validity; tension with internal validity is a core dilemma in research design."},
+  {term:"Field experiment",cat:"Research Methods",def:"An experiment conducted in a natural setting rather than a laboratory, preserving ecological validity while maintaining experimental control.",example:"Randomly deciding which subway passengers a confederate will offer a seat to test helping behavior.",study:"Darley & Latané (1968) bystander intervention studies; Milgram's lost-letter technique is another classic example."},
+  {term:"Fixed mindset",cat:"Self & Motivation",def:"The belief that abilities and intelligence are fixed traits that cannot be meaningfully developed.",example:"Believing you are 'just not a math person' and therefore not trying to improve.",study:"Dweck (2006) contrasts fixed with growth mindset; Blackwell et al. (2007) showed teaching growth mindset improved grades."},
+  {term:"Forming",cat:"Groups & Identity",def:"The first stage of Tuckman's group development model, characterized by polite uncertainty as members get acquainted.",example:"A new project team carefully gauging each other's opinions in early meetings.",study:"Tuckman (1965) proposed forming, storming, norming, performing; Tuckman & Jensen (1977) added adjourning."},
+  {term:"Frog pond effect",cat:"Social Comparison",def:"Academic or career self-concept is shaped by comparison to local peers: being a big fish in a small pond boosts self-concept; being a small fish in a big pond deflates it.",example:"A gifted student who was top of their small-town class may feel less capable at an elite university.",study:"Davis (1966) coined 'frog pond'; Marsh & Hau (2003) confirmed the Big-Fish-Little-Pond Effect across 26 countries."},
+  {term:"Group cohesion",cat:"Groups & Identity",def:"The degree of attraction members feel toward each other and their motivation to remain in the group.",example:"A sports team with strong friendship bonds and shared pride in their identity is highly cohesive.",study:"Mullen & Copper (1994) meta-analysis: cohesion–performance relationship is stronger for performance-to-cohesion than the reverse."},
+  {term:"Group polarization",cat:"Groups & Identity",def:"After group discussion, members' initial tendencies become more extreme in the direction they were already leaning.",example:"A jury that initially leans toward acquittal becomes even more convinced after deliberating.",study:"Moscovici & Zavalloni (1969) early demonstration; explained by social comparison and persuasive arguments theories (Isenberg, 1986)."},
+  {term:"Groupthink",cat:"Groups & Identity",def:"A mode of thinking in highly cohesive groups where the desire for consensus overrides realistic appraisal of alternatives.",example:"NASA's Challenger shuttle decision, where dissenting engineers were pressured into silence.",study:"Janis (1972) coined the term; Park (2000) meta-analysis found moderate support, though the concept has been critiqued."},
+  {term:"Growth mindset",cat:"Self & Motivation",def:"The belief that abilities and intelligence can be developed through dedication and hard work.",example:"Viewing a failed exam as feedback and an opportunity to improve study strategies.",study:"Dweck (2006); Yeager et al. (2019) large-scale RCT showed growth mindset intervention boosted grades for lower-achieving students."},
+  {term:"Impact bias",cat:"Cognition & Emotion",def:"Overestimating the emotional impact of future events — both their intensity and duration.",example:"Predicting you'll be elated for months if you get a promotion, when actual happiness fades within weeks.",study:"Wilson et al. (1998); Gilbert et al. (1998) showed voters overestimated the emotional impact of election outcomes."},
+  {term:"Independent variable",cat:"Research Methods",def:"The variable manipulated by the researcher to assess its effect on the dependent variable.",example:"In a study on caffeine and attention, the amount of caffeine given is the independent variable.",study:"Experimental logic requires at least one IV and one DV; factorial designs have multiple IVs (Kirk, 1982)."},
+  {term:"Interdependent vs. individualistic",cat:"Cognition & Emotion",def:"Interdependent self-construal defines the self through relationships and group memberships; individualistic self-construal emphasizes uniqueness and autonomy.",example:"An interdependent person says 'I am a daughter, a friend, a team member'; an independent person says 'I am creative and ambitious.'",study:"Markus & Kitayama (1991) seminal paper; reviewed cognitive, emotional, and motivational consequences across cultures."},
+  {term:"Internal validity",cat:"Research Methods",def:"The degree to which a study's design permits confident causal conclusions, ruling out alternative explanations.",example:"A study is internally valid if the only systematic difference between groups is the manipulation, not confounds.",study:"Campbell & Stanley (1966); random assignment is the primary tool for achieving internal validity."},
+  {term:"Local dominance effect",cat:"Social Comparison",def:"People compare themselves primarily to those in their immediate local environment rather than the broader population.",example:"Your satisfaction with your salary depends more on what your immediate coworkers earn than the national average.",study:"Zell & Alicke (2010) demonstrated local dominance across multiple comparison domains; related to the Frog Pond Effect."},
+  {term:"Mastery goals",cat:"Self & Motivation",def:"Achievement goals focused on developing competence and deep understanding, rather than outperforming others.",example:"Studying difficult material because you want to truly understand it, not just get an A.",study:"Ames (1992) and Dweck (1988) distinguished mastery from performance goals; mastery goals predict deeper engagement and resilience."},
+  {term:"Misattribution of emotion",cat:"Cognition & Emotion",def:"Mistakenly attributing an emotional state or physiological arousal to the wrong source.",example:"Attributing anxiety about a presentation to being angry at a colleague, rather than correctly identifying performance anxiety.",study:"Schachter & Singer (1962) two-factor theory; Dutton & Aron (1974) suspension bridge as a naturalistic demonstration."},
+  {term:"Mood-congruent memory",cat:"Cognition & Emotion",def:"The tendency to recall memories that match one's current mood.",example:"When depressed, more readily recalling past failures; when happy, recalling successes.",study:"Bower (1981) network theory of affect and memory; Blaney (1986) meta-analysis confirmed the effect but noted boundary conditions."},
+  {term:"Motivated skepticism",cat:"Cognition & Emotion",def:"Applying greater critical scrutiny to evidence that conflicts with one's preferred conclusion than to evidence that supports it.",example:"Demanding rigorous proof that a favored politician acted wrongly while accepting weak evidence of their successes.",study:"Ditto & Lopez (1992) demonstrated people asked for more information for unwanted diagnostic results."},
+  {term:"Naive realism",cat:"Cognition & Emotion",def:"The belief that one sees the world objectively and that others who disagree are misinformed, irrational, or biased.",example:"Assuming your political opponent's views reflect media manipulation, not a different but coherent worldview.",study:"Ross & Ward (1996) outlined three key beliefs; linked to attribution of bias and conflict escalation."},
+  {term:"Naturalistic observation",cat:"Research Methods",def:"A research method in which behavior is observed in its natural environment without manipulation or intrusion.",example:"Observing playground behavior to study how children form social hierarchies.",study:"Eibl-Eibesfeldt (1989) used hidden cameras to study universal facial expressions; Darwin's methods were an early form."},
+  {term:"Need for closure",cat:"Cognition & Emotion",def:"A desire for a firm, definitive answer rather than ambiguity or uncertainty.",example:"Quickly adopting the first plausible explanation for an event and resisting new information that creates uncertainty.",study:"Kruglanski & Webster (1996) developed the NFC scale; high NFC predicts increased conformity and reliance on stereotypes."},
+  {term:"Norming",cat:"Groups & Identity",def:"Tuckman's third stage of group development in which group members establish cohesion, shared norms, and roles.",example:"A team settling into regular meeting rhythms and agreed-upon decision-making procedures.",study:"Tuckman (1965); norms as group-specific rules that emerge through interaction (Feldman, 1984)."},
+  {term:"Operant learning",cat:"Attitudes & Persuasion",def:"Learning through the consequences of behavior: reinforcement increases behavior frequency, punishment decreases it.",example:"Being praised for speaking up in class increases the likelihood you'll do so again.",study:"Skinner (1938); Insko (1965) applied operant principles directly to attitude formation via verbal reinforcement."},
+  {term:"Operationalize",cat:"Research Methods",def:"To define a concept in terms of specific, measurable procedures used to detect or manipulate it in a study.",example:"Operationalizing 'stress' as cortisol levels in saliva rather than subjective self-report.",study:"Bridgman (1927) introduced operationalism; Cronbach & Meehl (1955) extended it to psychological constructs and construct validity."},
+  {term:"Planning fallacy",cat:"Cognition & Emotion",def:"The tendency to underestimate the time, costs, and risks of future actions while overestimating benefits.",example:"A student plans to finish a thesis in two weeks, but it takes three months.",study:"Kahneman & Tversky (1979); Buehler, Griffin & Ross (1994) demonstrated the fallacy and showed inside vs. outside view strategies help correct it."},
+  {term:"Psychological realism",cat:"Research Methods",def:"The degree to which the psychological processes in a study mirror those in real life, regardless of surface realism.",example:"Milgram's electric shock scenario was artificial but triggered real obedience processes.",study:"Aronson & Carlsmith (1968) argued psychological realism is more important than mundane realism for theoretical validity."},
+  {term:"Random assignment",cat:"Research Methods",def:"Each participant has an equal chance of being placed in any condition, ensuring equivalence between groups at baseline.",example:"Flipping a coin to decide whether each participant receives the treatment or control condition.",study:"Fisher (1935) introduced randomization; it is the key feature distinguishing a true experiment from a quasi-experiment."},
+  {term:"Random sampling",cat:"Research Methods",def:"Every member of a population has an equal chance of being selected, maximizing representativeness.",example:"Drawing names from a complete voter registry to survey political opinions.",study:"Henrich, Heine & Norenzayan (2010) criticized social psychology's over-reliance on WEIRD convenience samples."},
+  {term:"Relevance",cat:"Social Comparison",def:"Social comparisons are most influential when the comparison dimension is important and relevant to the self.",example:"A person who values athletic ability is more affected by comparing themselves to a faster runner than to a better chess player.",study:"Tesser (1988) SEM model highlights relevance as key to whether comparison leads to self-enhancement or threat."},
+  {term:"Representativeness heuristic",cat:"Cognition & Emotion",def:"Estimating the probability of an event by how closely it resembles a typical case, ignoring base rates.",example:"Assuming a quiet, bookish person is a librarian rather than a salesperson, despite far more salespeople than librarians.",study:"Kahneman & Tversky (1972); 'Linda problem' demonstrates conjunction fallacy driven by representativeness."},
+  {term:"Samples of convenience",cat:"Research Methods",def:"Participants selected because they are easily accessible, not because they represent any defined population.",example:"Using only undergraduate psychology students as research participants.",study:"Sears (1986) criticized social psychology's reliance on college students; Henrich et al. (2010) documented WEIRD sampling problems."},
+  {term:"Schema",cat:"Cognition & Emotion",def:"A mental framework or prototype that organizes and guides interpretation of new information.",example:"A 'restaurant schema' helps you know to wait to be seated, order from a menu, and leave a tip.",study:"Bartlett (1932) introduced the concept; Fiske & Taylor (1991) elaborated social schemas including person, role, event, and self-schemas."},
+  {term:"Scientific method",cat:"Research Methods",def:"A systematic, empirical process of generating and testing hypotheses through observation and experimentation to build knowledge.",example:"Observing a pattern → forming a hypothesis → designing a study → collecting data → revising theory.",study:"Popper (1959) emphasized falsifiability; Kuhn (1962) described paradigm shifts; Meehl (1990) critiqued psychology's weak hypothesis testing."},
+  {term:"Scorn",cat:"Cognition & Emotion",def:"A contemptuous mixture of disgust and anger directed downward at those perceived as violating standards.",example:"Reacting to someone who cheats on an exam with both disgust and anger.",study:"Rozin et al. (1999) explored contempt and its targets; Fiske et al. (2002) SCM links cold/incompetent groups to contempt and scorn."},
+  {term:"Self-enhancement effect",cat:"Self & Motivation",def:"The tendency to evaluate oneself positively, especially relative to others, on valued attributes.",example:"Most people rate themselves as above-average drivers, which is statistically impossible.",study:"Taylor & Brown (1988) 'positive illusions'; Sedikides (1993) showed self-enhancement is the dominant self-evaluation motive."},
+  {term:"Self-esteem",cat:"Self & Motivation",def:"The overall subjective evaluation of one's own worth as a person.",example:"A person with high self-esteem believes they are generally competent and likable.",study:"Rosenberg (1965) Self-Esteem Scale remains widely used; Baumeister et al. (2003) found high self-esteem has few causal benefits."},
+  {term:"Self-evaluation maintenance (SEM)",cat:"Social Comparison",def:"People manage self-esteem by comparing on relevant tasks (where close others' success threatens) and basking in reflected glory on irrelevant ones.",example:"A competitive writer feels threatened when a friend publishes a great novel, but basks in a friend's athletic success.",study:"Tesser (1988) developed SEM theory with multiple empirical demonstrations of the relevance × closeness interaction."},
+  {term:"Shared mental model",cat:"Groups & Identity",def:"A common understanding among team members about the task, roles, goals, and each other's capabilities.",example:"Surgical teams perform better when every member knows who does what under various emergency scenarios.",study:"Cannon-Bowers et al. (1993) introduced the concept; Mathieu et al. (2000) showed it mediates team coordination and performance."},
+  {term:"Similarity",cat:"Social Comparison",def:"Comparisons are most informative and impactful when made to others who are similar on relevant attributes.",example:"Comparing your academic performance to peers in your major is more diagnostic than comparing to elite scholars.",study:"Festinger (1954) social comparison theory posited similarity as a core driver; Wheeler (1966) confirmed related-attributes hypothesis."},
+  {term:"Social category",cat:"Bias & Stereotypes",def:"A mental grouping of people who share common characteristics, forming the basis for stereotyping.",example:"'College students,' 'politicians,' 'elderly people' as categories that trigger associated stereotypes.",study:"Tajfel (1969) showed categorization alone distorts perceptions; Brewer (1988) dual-process model explains when categorization vs. individuation occur."},
+  {term:"Social cognition",cat:"Cognition & Emotion",def:"The study of how people perceive, remember, and interpret information about themselves and others.",example:"How we form impressions of strangers, attribute causes to their behavior, and remember social information.",study:"Fiske & Taylor (1984, 1991) foundational textbooks; draws on cognitive psychology to explain social phenomena."},
+  {term:"Social comparison",cat:"Social Comparison",def:"Evaluating one's own opinions, abilities, and outcomes by comparing them to those of others.",example:"Checking how your salary compares to colleagues' to determine if you are being paid fairly.",study:"Festinger (1954) social comparison theory; Suls & Wheeler (2000) reviewed five decades of subsequent research."},
+  {term:"Social constructivism",cat:"Cognition & Emotion",def:"The view that reality, knowledge, and social phenomena are constructed through human interaction and cultural processes rather than objectively given.",example:"The meaning of a gesture (friendly vs. rude) is constructed differently across cultures.",study:"Berger & Luckmann (1966); Gergen (1985) applied constructivism to challenge mainstream empirical approaches in social psychology."},
+  {term:"Social facilitation",cat:"Groups & Identity",def:"The tendency to perform simple or well-learned tasks better, and complex or novel tasks worse, in the presence of others.",example:"Cyclists ride faster when racing others than when riding alone, but novice typists make more errors when observed.",study:"Zajonc (1965) explained via arousal; Bond & Titus (1983) meta-analysis confirmed the pattern across 241 studies."},
+  {term:"Social loafing",cat:"Groups & Identity",def:"The tendency for individuals to exert less effort on a collective task than on an individual task.",example:"Group members pulling a rope pull less hard per person than when pulling alone (Ringelmann effect).",study:"Latané, Williams & Harkins (1979) documented social loafing in noise tasks; Karau & Williams (1993) meta-analysis across 78 studies."},
+  {term:"Social pain",cat:"Self & Motivation",def:"The distressing experience of social rejection, exclusion, or loss of social connection, processed in overlapping brain regions with physical pain.",example:"Being excluded from a social game (Cyberball) produces feelings of hurt comparable to physical pain.",study:"Eisenberger, Lieberman & Williams (2003) fMRI: social exclusion activated dACC and anterior insula, the same areas active during physical pain."},
+  {term:"Sociometer model",cat:"Self & Motivation",def:"Self-esteem functions as an internal monitor of social acceptance; drops when exclusion cues are detected, motivating reconnection.",example:"Feeling deflated and self-critical after being left out of a group event.",study:"Leary et al. (1995) developed the model; supported by evidence that self-esteem tracks social inclusion better than objective achievement."},
+  {term:"Storming",cat:"Groups & Identity",def:"Tuckman's second stage of group development, characterized by conflict, competition, and resistance as members vie for roles.",example:"A team experiencing open disagreement over leadership and decision-making authority in early meetings.",study:"Tuckman (1965); Gersick (1988) challenged linear stage models with punctuated equilibrium theory for project groups."},
+  {term:"Survey research",cat:"Research Methods",def:"Collecting data by asking participants questions about attitudes, behaviors, or demographics via questionnaires or interviews.",example:"Polling a representative sample of citizens about voting intentions before an election.",study:"Dillman, Smyth & Christian (2014) on survey methodology; Schwarz (1999) showed question wording and order profoundly affect responses."},
+  {term:"Teamwork",cat:"Groups & Identity",def:"Cooperative activity in which members coordinate their efforts and contributions toward a shared goal.",example:"An emergency room team communicating clearly and covering each other's roles during a trauma response.",study:"Salas et al. (2005) identified core teamwork competencies; LePine et al. (2008) meta-analyzed teamwork and team effectiveness."},
+  {term:"Universalism",cat:"Cognition & Emotion",def:"The view that certain psychological processes or emotional expressions are universal across cultures.",example:"Basic emotions like fear, happiness, and disgust are recognizable across cultures without language.",study:"Ekman & Friesen (1971) studied facial expressions in isolated New Guinea tribes; cross-cultural agreement supported universalism of basic emotions."},
+  {term:"Upward comparisons",cat:"Social Comparison",def:"Comparing yourself to others who are better off on a relevant dimension, which can inspire or demoralize depending on context.",example:"A beginning runner tracking a faster training partner can motivate improvement or trigger self-doubt.",study:"Buunk et al. (1990); Taylor & Lobel (1989) showed cancer patients often sought upward comparisons for inspiration despite downward preference."},
+  {term:"Performing",cat:"Groups & Identity",def:"Tuckman's fourth stage in which the group functions effectively with clear roles and high productivity.",example:"A mature software team shipping features on time with minimal conflict and high trust.",study:"Tuckman (1965); Arrow, McGrath & Berdahl (2000) extended group development research to complex adaptive systems."},
+  {term:"Feelings",cat:"Cognition & Emotion",def:"Conscious subjective experiences of emotions or moods, representing the mental component of affective states.",example:"The felt sadness when missing a friend, as distinct from autonomic physiological changes.",study:"Damasio (1994) 'somatic marker hypothesis' proposed feelings guide decision-making; Frijda (1986) distinguished feelings from appraisals and action tendencies."}
+];
+
+let filtered = [...ALL_CARDS];
+let idx = 0;
+let flipped = false;
+let known = new Set();
+
+document.getElementById('totalCount').textContent = ALL_CARDS.length + ' terms — social psychology & research methods';
+
+function shuffle() {
+  for(let i=filtered.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [filtered[i],filtered[j]]=[filtered[j],filtered[i]];
+  }
+  idx=0; flipped=false; render();
+}
+
+function filterCards() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const cat = document.getElementById('catFilter').value;
+  filtered = ALL_CARDS.filter(c => {
+    const matchQ = !q || c.term.toLowerCase().includes(q) || c.def.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q);
+    const matchC = !cat || c.cat === cat;
+    return matchQ && matchC;
+  });
+  idx=0; flipped=false; render();
+}
+
+function render() {
+  const front = document.getElementById('cardFront');
+  const back = document.getElementById('cardBack');
+  const inner = document.getElementById('cardInner');
+  const actions = document.getElementById('cardActions');
+
+  if(filtered.length===0){
+    inner.style.minHeight = '200px';
+    front.innerHTML='<div class="no-cards">No cards match your search.</div>';
+    back.innerHTML='';
+    document.getElementById('navCounter').textContent='';
+    document.getElementById('statsLine').textContent='No results';
+    inner.classList.remove('flipped');
+    actions.style.display='none';
+    return;
+  }
+
+  inner.style.minHeight = '300px';
+  const c = filtered[idx];
+  const isKnown = known.has(c.term);
+  front.innerHTML = `
+    <div class="card-tag">${c.cat}</div>
+    <div class="card-term">${c.term}${isKnown?'<span class="known-badge">✓ known</span>':''}</div>
+    <div class="card-hint">Click or press Space to reveal →</div>`;
+
+  back.innerHTML = `
+    <div class="card-tag">${c.cat}</div>
+    <div class="back-section">
+      <div class="back-label">Definition</div>
+      <div class="back-def">${c.def}</div>
+    </div>
+    <div class="back-section">
+      <div class="back-label">Example</div>
+      <div class="back-example">${c.example}</div>
+    </div>
+    <div class="back-section">
+      <div class="back-label">Related research</div>
+      <div class="back-study">${c.study}</div>
+    </div>`;
+
+  if(flipped){inner.classList.add('flipped');actions.style.display='flex';}
+  else{inner.classList.remove('flipped');actions.style.display='none';}
+
+  const knownCount = filtered.filter(c=>known.has(c.term)).length;
+  document.getElementById('navCounter').textContent = (idx+1) + ' / ' + filtered.length;
+  document.getElementById('progressFill').style.width = (knownCount/filtered.length*100)+'%';
+  document.getElementById('statsLine').textContent =
+    filtered.length + ' cards · ' + knownCount + ' known · ' + (filtered.length-knownCount) + ' to learn';
+}
+
+function flipCard() { flipped=!flipped; render(); }
+function next() { idx=(idx+1)%filtered.length; flipped=false; render(); }
+function prev() { idx=(idx-1+filtered.length)%filtered.length; flipped=false; render(); }
+
+function markKnown(isKnown) {
+  if(isKnown) known.add(filtered[idx].term);
+  else known.delete(filtered[idx].term);
+  next();
+}
+
+function resetKnown() { known.clear(); idx=0; flipped=false; render(); }
+
+function studyUnknown() {
+  const unknowns = ALL_CARDS.filter(c=>!known.has(c.term));
+  if(unknowns.length===0){document.getElementById('statsLine').textContent='You know all the cards. Press Reset to start over.';return;}
+  filtered=unknowns; idx=0; flipped=false; render();
+}
+
+document.addEventListener('keydown', e => {
+  if(e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if(e.key==='ArrowRight') next();
+  else if(e.key==='ArrowLeft') prev();
+  else if(e.key===' '){e.preventDefault();flipCard();}
+});
+
+render();
+</script>
+
+</body></html>
